@@ -35,3 +35,13 @@ Sample script:
     "generateMochawesome":"marge --reportDir path/where/report/generates path/to/results.json && cp -r /path/to/screenshots /path/where/report/generates/screenshots",
   },
 ```
+
+## Known Issue
+When WDIO save screenshot is passed a file name that includes the full path ex:```browser.saveScreenshot('path/to/screenshot/directory/screenshot.png')``` the command output appends path to the ```filenane``` attribute.  This causes resolution conflicts for the mochawesome report.  As a work around you can use the following format for programatically saving screenshots:
+
+```js
+var screenshotName = 'myscreenshot.png'
+var screenshot = browser.saveScreenshot(screenshotName)
+fs.writeFileSync(path.join(this.screenshotPath,screenshotName),screenshot)
+fs.unlinkSync(screenshotName)
+```
